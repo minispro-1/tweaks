@@ -6,7 +6,7 @@ on:
         description: Exact frozen r5 candidate commit in steventaohb/deb
         required: true
         type: string
-        default: 8edd105f7243d13aabbf8749f9ffbccb6241c66a
+        default: 0c538df7eaa0ba34d9ba7c912690be172bb7e151
       confirm_ubuntu_build:
         description: Confirm isolated Ubuntu 24.04 build and private prerelease
         required: true
@@ -19,12 +19,12 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    if: github.repository == 'minispro-1/tweaks' && github.actor == github.repository_owner && vars.PRIVATE_BUILDS_ENABLED == 'true' && github.run_attempt <= 2 && inputs.confirm_ubuntu_build == true && inputs.source_sha == '8edd105f7243d13aabbf8749f9ffbccb6241c66a'
+    if: github.repository == 'minispro-1/tweaks' && github.actor == github.repository_owner && vars.PRIVATE_BUILDS_ENABLED == 'true' && github.run_attempt <= 2 && inputs.confirm_ubuntu_build == true && inputs.source_sha == '0c538df7eaa0ba34d9ba7c912690be172bb7e151'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     env:
       SOURCE_SHA: ${{ inputs.source_sha }}
-      EXPECTED_SOURCE_SHA: 8edd105f7243d13aabbf8749f9ffbccb6241c66a
+      EXPECTED_SOURCE_SHA: 0c538df7eaa0ba34d9ba7c912690be172bb7e151
       THEOS: ${{ github.workspace }}/theos
       APPLE_NATIVE_RUNTIME_EXECUTED: 'false'
       REQUIRE_UBUNTU_X64: 'true'
@@ -109,11 +109,11 @@ jobs:
           for x in m['files']:
               f=p/x['path']; b=f.read_bytes(); assert len(b)==x['size'] and hashlib.sha256(b).hexdigest()==x['sha256'],x['path']
           PY
-            python3 -m unittest tests/test_auto_material.py tests/test_render_path_diagnostics.py tests/test_diagnostics.py tests/test_r4_file_voice_candidate.py tests/test_image_range.py tests/test_voice_hook_safety.py tests/test_voice_bubble_admission.py
+            PYTHONPATH=tests python3 -m unittest tests/test_auto_material.py tests/test_render_path_diagnostics.py tests/test_diagnostics.py tests/test_r4_file_voice_candidate.py tests/test_image_range.py tests/test_voice_hook_safety.py tests/test_voice_bubble_admission.py
             export RASCAL_DIAGNOSTICS_CLANG="$THEOS/toolchain/linux/iphone/bin/clang"
             export RASCAL_MESSAGE_CLANG="$THEOS/toolchain/linux/iphone/bin/clang"
               python3 -m unittest tests/test_linux_hook_diagnostic_gate.py
-            printf 'candidate=%s\nsource_sha=%s\nfocused_tests=voice_suite_run_locally; Apple_runtime_skipped\narm64_arm64e_strict_syntax=passed\nApple_native_runtime=NOT_EXECUTED\n' 'wbl-0.7.2-voice-file-auto-material-r5' "$SOURCE_SHA" > "$RUNNER_TEMP/GATE-IDENTITY.txt"
+            printf 'candidate=%s\nsource_sha=%s\nfocused_tests=voice and image-range included; Apple_runtime skipped\narm64_arm64e_strict_syntax=passed\nApple_native_runtime=NOT_EXECUTED\n' 'wbl-0.7.2-voice-file-auto-material-r5' "$SOURCE_SHA" > "$RUNNER_TEMP/GATE-IDENTITY.txt"
           ) >>"$LOG" 2>&1
           result=$?
           set -e
