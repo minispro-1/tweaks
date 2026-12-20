@@ -131,6 +131,7 @@ jobs:
               unit_log="$RUNNER_TEMP/wggm-${arch}-${unit}.log"
               if ! "$THEOS/toolchain/linux/iphone/bin/clang" -target "${arch}-apple-ios15.0" -isysroot "$THEOS/sdks/iPhoneOS16.5.sdk" -fsyntax-only -fobjc-arc -fblocks -fobjc-exceptions -fexceptions -Wall -Wextra -Werror -Wno-unused-parameter -IHeaders -ISources -I"$THEOS/include" -I"$THEOS/vendor/include" -D__THEOS__=1 -DTHEOS_PACKAGE_SCHEME_ROOTLESS=1 "-DRASCAL_WECHATGROUPGLOBALMUTE_VERSION=\"$version\"" -include Sources/RascalWeChatGroupGlobalMuteEntryConfig.h "$src" >"$unit_log" 2>&1; then
                 printf 'strict_syntax_failed arch=%s source=%s log=%s\n' "$arch" "$src" "$unit_log" >>"$RUNNER_TEMP/private-build.log"
+                cat "$unit_log" >>"$RUNNER_TEMP/private-build.log"
                 exit 1
               fi
               rm -f "$unit_log"
