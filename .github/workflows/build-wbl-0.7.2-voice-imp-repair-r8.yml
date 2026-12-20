@@ -38,7 +38,7 @@ jobs:
           test "$SOURCE_SHA" = "$EXPECTED_SOURCE_SHA"
           test "${{ inputs.confirm_ubuntu_build }}" = true
       - name: Checkout exact private source commit
-        uses: actions/checkout@df7c2484f2035dffdcb0015a674cc206e3effd9f
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: steventaohb/deb
           ref: ${{ inputs.source_sha }}
