@@ -119,16 +119,16 @@ jobs:
           printf 'source_sha=%s\nmarker=wbl-0.7.2-voice-layout-fallback-r10\nversion=0.7.2+voice.layout.r10\napple_runtime=NOT_EXECUTED\n' "$SOURCE_SHA" > "$RUNNER_TEMP/evidence/IDENTITY.txt"
           cp ../r10-source.tar.gz "$RUNNER_TEMP/evidence/r10-source.tar.gz"
           cat > "$RUNNER_TEMP/evidence/BUILD-REPORT.md" <<'EOF'
-# WBL r10 build report
-
-- Candidate: `wbl-0.7.2-voice-layout-fallback-r10-build1`
-- Version: `0.7.2+voice.layout.r10`
-- Package: `com.rascal.wechatbubbleliquid`
-- Source SHA: `615b9d9cc76f4ba668b4670c6c2aaffa9af3d768`
-- Build: Ubuntu 24.04; strict arm64/arm64e syntax; Rootless package; package verifier
-- Focused suite: r10 33-test command; Apple runtime fixtures may be skipped on Linux
-- Runtime limitation: exact Voice host `layoutSubviews` inherited UIView owner runtime ABI/image remains untested on device; this report makes no claim that voice is fixed. No install/respring performed.
-EOF
+          # WBL r10 build report
+          
+          - Candidate: `wbl-0.7.2-voice-layout-fallback-r10-build1`
+          - Version: `0.7.2+voice.layout.r10`
+          - Package: `com.rascal.wechatbubbleliquid`
+          - Source SHA: `615b9d9cc76f4ba668b4670c6c2aaffa9af3d768`
+          - Build: Ubuntu 24.04; strict arm64/arm64e syntax; Rootless package; package verifier
+          - Focused suite: r10 33-test command; Apple runtime fixtures may be skipped on Linux
+          - Runtime limitation: exact Voice host `layoutSubviews` inherited UIView owner runtime ABI/image remains untested on device; this report makes no claim that voice is fixed. No install/respring performed.
+          EOF
           (cd "$RUNNER_TEMP/evidence" && sha256sum * > SHA256SUMS)
       - name: Publish private prerelease assets and verify hashes
         env:
