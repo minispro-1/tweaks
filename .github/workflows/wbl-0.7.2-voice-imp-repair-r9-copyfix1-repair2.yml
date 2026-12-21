@@ -10,7 +10,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: wbl-0.7.2-voice-imp-repair-r9-copyfix1-repair2
+  group: wbl-0.7.2-voice-imp-repair-r9-copyfix1
   cancel-in-progress: false
 jobs:
   build:
@@ -26,7 +26,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: steventaohb/deb
-          ref: candidates/wbl-0.7.2-voice-imp-repair-r9-copyfix1-repair2-repair2
+          ref: candidates/wbl-0.7.2-voice-imp-repair-r9-copyfix1-repair2
           token: ${{ secrets.PRIVATE_SOURCE_READ_TOKEN }}
           path: private-source
           persist-credentials: false
@@ -51,7 +51,7 @@ jobs:
           python3 - <<'PY'
           import json,hashlib,pathlib
           p=pathlib.Path('.'); m=json.loads((p/'source-manifest.json').read_text())
-          assert m.get('candidate')=='wbl-0.7.2-voice-imp-repair-r9-copyfix1-repair2' and m.get('version')=='0.7.2+voice.imp.r9.copyfix1'
+          assert m.get('candidate')=='wbl-0.7.2-voice-imp-repair-r9-copyfix1' and m.get('version')=='0.7.2+voice.imp.r9.copyfix1'
           assert m['file_count']==len(m['files'])==137
           exp={x['sha256']+'  '+x['path'] for x in m['files']}
           exp.add(hashlib.sha256((p/'source-manifest.json').read_bytes()).hexdigest()+'  source-manifest.json')
@@ -60,7 +60,7 @@ jobs:
           for x in m['files']:
             b=(p/x['path']).read_bytes(); assert len(b)==x['size'] and hashlib.sha256(b).hexdigest()==x['sha256'],x['path']
           PY
-          python3 -c "from pathlib import Path; p=Path('Sources/RascalWeChatBubbleLiquidDiagnostics.m'); s=p.read_text(); assert 'wbl-0.7.2-voice-imp-repair-r9-copyfix1-repair2' in s and 'wbl-0.7.2-voice-imp-repair-r9\"' not in s"
+          python3 -c "from pathlib import Path; p=Path('Sources/RascalWeChatBubbleLiquidDiagnostics.m'); s=p.read_text(); assert 'wbl-0.7.2-voice-imp-repair-r9-copyfix1' in s and 'wbl-0.7.2-voice-imp-repair-r9\"' not in s"
       - name: Install Theos and pinned iOS cross toolchain
         run: |
           set -euo pipefail
