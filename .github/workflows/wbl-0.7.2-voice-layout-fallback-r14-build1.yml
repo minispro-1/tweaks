@@ -52,7 +52,7 @@ jobs:
           m=json.loads((p/'source-manifest.json').read_text())
           assert m['candidate']=='wbl-0.7.2-voice-layout-fallback-r14'
           assert m['version']=='0.7.2+voice.layout.r14' and m['file_count']==138 and len(m['files'])==138
-          assert len({x['path'] for x in m['files']})==137
+          assert len({x['path'] for x in m['files']})==138
           expected={x['path']:x for x in m['files']}
           assert all(not pathlib.PurePosixPath(n).is_absolute() and '..' not in pathlib.PurePosixPath(n).parts and '\\' not in n for n in expected)
           assert set((p/'manifest.sha256').read_text().splitlines())=={x['sha256']+'  wechatbubbleliquid/'+x['path'] for x in m['files']}|{hashlib.sha256((p/'source-manifest.json').read_bytes()).hexdigest()+'  wechatbubbleliquid/source-manifest.json'}
